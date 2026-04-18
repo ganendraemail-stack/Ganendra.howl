@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-US">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACHIEVEMENTS - GANENDRA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="mc-sky"></div>
+  <div class="container">
+    <nav class="navbar-container">
+      <ul class="ul-navbar">
+        <li class="li-navbar"><a href="home.html" class="a-navbar">HOME</a></li>
+        <li class="li-navbar"><a href="about.html" class="a-navbar">ABOUT ME</a></li>
+        <li class="li-navbar"><a href="contact.html" class="a-navbar">CONTACT ME</a></li>
+        <li class="li-navbar"><a href="achievements.html" class="a-navbar">ACHIEVEMENTS</a></li>
+      </ul>
+      <div id="mc-clock" class="mc-clock">00:00:00</div>
+    </nav>
+
+    <div class="content-container">
+      <div class="a-content">
+        <h1 style="margin-bottom: 20px; color: #fff59d; text-shadow: 3px 3px 0 #000; text-align: center;">
+          MY ACHIEVEMENTS
+        </h1>
+
+        <div class="achievement-list">
+          <div class="achievement-item">
+            <span class="icon">🏆</span>
+            <div class="text">
+              <h3>JUARA 3 MATEMATIKA</h3>
+              <div class="achievement-details" style="display: none;">
+                Ini adalah awal mula aku menyukai Matematika. Meskipun saat itu aku belum memahami konsep dasarnya
+                secara
+                mendalam, aku berhasil meraih Juara 3 dalam lomba yang diadakan oleh Kumon dan KFC. 😅
+              </div>
+              <button class="read-more-ach-btn" onclick="toggleAchievement(this)">READ MORE ↓</button>
+            </div>
+          </div>
+
+          <div class="achievement-item">
+            <span class="icon">🏆</span>
+            <div class="text">
+              <h3>JUARA 1 MATEMATIKA</h3>
+              <p>Tingkat Kecamatan - 2025</p>
+              <div class="achievement-details" style="display: none;">
+                Aku terpilih menjadi perwakilan Kecamatan Bangil untuk OSN-K. Sayangnya, langkahku terhenti karena
+                adanya kendala teknis pada server pusat saat pelaksanaan.
+              </div>
+              <button class="read-more-ach-btn" onclick="toggleAchievement(this)">READ MORE ↓</button>
+            </div>
+          </div>
+
+          <div class="achievement-item">
+            <span class="icon">🏅</span>
+            <div class="text">
+              <h3>JUARA 2 MATEMATIKA</h3>
+              <p>Tingkat Nasional - 2025</p>
+              <div class="achievement-details" style="display: none;">
+                Lomba pertamaku di kelas 6. Aku merelakan waktu libur untuk bimbingan intensif di sekolah. Usaha
+                tersebut membuahkan hasil yang sangat memuaskan!
+              </div>
+              <button class="read-more-ach-btn" onclick="toggleAchievement(this)">READ MORE ↓</button>
+            </div>
+          </div>
+
+          <div class="achievement-item">
+            <span class="icon">🏆</span>
+            <div class="text">
+              <h3>JUARA 2 MATEMATIKA</h3>
+              <p>Tingkat Kecamatan - 2026</p>
+              <div class="achievement-details" style="display: none;">
+                Berhasil meraih Juara 2 dalam rangka HUT ke-50 SMPN 1 Pandaan (SPANDA). Walaupun persiapan hanya sekitar
+                4 hari, aku berhasil mencapai skor 105.
+              </div>
+              <button class="read-more-ach-btn" onclick="toggleAchievement(this)">READ MORE ↓</button>
+            </div>
+          </div>
+
+          <div class="achievement-item">
+            <span class="icon">💻</span>
+            <div class="text">
+              <h3>WEB DEVELOPER BEGINNER</h3>
+              <div class="achievement-details" style="display: none;">
+                Membangun ekosistem web ini dari nol menggunakan HTML, CSS, dan JavaScript. Proyek ini dikerjakan di
+                waktu luang saat libur bulan Ramadhan.
+              </div>
+              <button class="read-more-ach-btn" onclick="toggleAchievement(this)">READ MORE ↓</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="home.html" class="btn-social">BACK TO HOME</a>
+    </div>
+    <footer class="hotbar-footer">
+      <div class="footer-text">
+        <p class="h1-footer"></p>
+      </div>
+
+      <div class="hotbar-container">
+        <a href="home.html" class="hotbar-slot active" title="Home">🧭</a>
+        <a href="about.html" class="hotbar-slot" title="About Me">📖</a>
+        <a href="achievements.html" class="hotbar-slot" title="Achievements">💎</a>
+        <a href="contact.html" class="hotbar-slot" title="Contact Me">🔴</a>
+
+        <div class="hotbar-slot empty"></div>
+        <div class="hotbar-slot empty"></div>
+        <div class="hotbar-slot empty"></div>
+
+        <a href="https://www.instagram.com/kenm_akozume13/" class="hotbar-slot" title="Instagram">🖼️</a>
+        <a href="https://open.spotify.com/user/315547zarm2n4rpiscoatuosbzra" class="hotbar-slot" title="Spotify">🎵</a>
+      </div>
+    </footer>
+
+    <div id="achievement-box" class="achievement-popup">
+      <div class="ach-icon">🏆</div>
+      <div class="ach-text">
+        <span class="ach-title">Achievement Get!</span>
+        <span id="ach-name" class="ach-desc">Taking Inventory</span>
+      </div>
+    </div>
+
+    <!-- LOADING SCREEN -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="loading-content">
+        <h1>Loading...</h1>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <p id="loading-tips"></p>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CONTACT ME - GANENDRA</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="mc-sky"></div>
+    <div class="container">
+        <nav class="navbar-container">
+            <ul class="ul-navbar">
+                <li class="li-navbar"><a href="home.html" class="a-navbar">HOME</a></li>
+                <li class="li-navbar"><a href="about.html" class="a-navbar">ABOUT ME</a></li>
+                <li class="li-navbar"><a href="contact.html" class="a-navbar">CONTACT ME</a></li>
+                <li class="li-navbar"><a href="achievements.html" class="a-navbar">ACHIEVEMENTS</a></li>
+            </ul>
+            <div id="mc-clock" class="mc-clock">00:00:00</div>
+        </nav>
+
+        <div class="content-container">
+            <div class="a-content">
+                <h2>Let's Connect!</h2>
+
+                <div id="status-container"
+                    style="background: #1e1e1e; padding: 10px; border: 3px solid #000; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    <div id="redstone-lamp"
+                        style="width: 20px; height: 20px; background-color: #550000; border-radius: 50%;">
+                    </div>
+                    <span id="status-text" style="font-size: 12px; color: #aaa;">CHECKING...</span>
+                </div>
+
+                <p>Let's get in contact with me!</p>
+                <a href="https://wa.me/6285745133637" class="btn-social btn-wa"
+                    style="display: block; margin: 10px 0;">CONTACT ME!</a>
+                <p style="margin-top: 10px; font-size: 11px; color: #86868b">FAST RESPONSE: MON-FRI | 15.30-20.00 WIB
+                </p>
+
+                <hr style="border: 1px dashed #5d3a1a; margin: 20px 0;">
+
+                <h3>📖 SIGN THE GUESTBOOK</h3>
+                <textarea id="guest-msg" placeholder="TULIS PESANMU DI SINI..."
+                    style="width: 100%; height: 60px; background: #1e1e1e; color: white; border: 2px solid #000; padding: 10px; font-family: 'Silkscreen', sans-serif; font-size: 10px;"></textarea>
+                <button class="btn-social" onclick="addGuestbook()" style="width: 100%; margin-top: 10px;">SIGN
+                    BOARD</button>
+
+                <div id="guestbook-list"
+                    style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;"></div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="home.html" class="btn-social">BACK TO HOME</a>
+        </div>
+
+        <!-- LOADING SCREEN -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="loading-content">
+                <h1>Loading...</h1>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <p id="loading-tips"></p>
+            </div>
+        </div>
+
+        <script>
+            // showLoadingScreen & hideLoadingScreen sudah di-handle oleh data.js
+        </script>
+
+        <!--
+            FIX: Achievement popup ditambahkan.
+            Sebelumnya showAchievement() diam-diam gagal karena
+            elemen ini tidak ada di contact.html.
+        -->
+        <div id="achievement-box" class="achievement-popup">
+            <div class="ach-icon">🏆</div>
+            <div>
+                <span class="ach-title">ACHIEVEMENT UNLOCKED!</span>
+                <span id="ach-name" class="ach-desc"></span>
+            </div>
+        </div>
+
+        <footer class="hotbar-footer">
+            <div class="footer-text">
+                <p class="h1-footer"></p>
+            </div>
+
+            <div class="hotbar-container">
+                <a href="home.html" class="hotbar-slot active" title="Home">🧭</a>
+                <a href="about.html" class="hotbar-slot" title="About Me">📖</a>
+                <a href="achievements.html" class="hotbar-slot" title="Achievements">💎</a>
+                <a href="contact.html" class="hotbar-slot" title="Contact Me">🔴</a>
+
+                <div class="hotbar-slot empty"></div>
+                <div class="hotbar-slot empty"></div>
+                <div class="hotbar-slot empty"></div>
+
+                <a href="https://www.instagram.com/kenm_akozume13/" class="hotbar-slot" title="Instagram">🖼️</a>
+                <a href="https://open.spotify.com/user/315547zarm2n4rpiscoatuosbzra" class="hotbar-slot"
+                    title="Spotify">🎵</a>
+            </div>
+        </footer>
+    </div>
+    <script src="data.js"></script>
+</body>
+
+</html>

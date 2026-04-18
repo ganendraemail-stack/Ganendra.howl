@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>GANENDRA WEB</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <iframe src="home.html" name="mainFrame" id="mainFrame"></iframe>
+
+    <!-- Hapus `loop` agar lagu bisa auto-next -->
+    <audio id="rootAudio">
+        <source src="w2e-bad.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Urutan file harus sama persis dengan playlist di data.js
+        const playlistFiles = ["w2e-bad.mp3", "w2e-seasons.mp3", "w2e-love.mp3"];
+
+        function controlMusic(action, file) {
+            const audio = document.getElementById('rootAudio');
+            const source = audio.querySelector('source');
+
+            if (action === 'play') {
+                audio.play();
+            } else if (action === 'pause') {
+                audio.pause();
+            } else if (action === 'change') {
+                source.src = file;
+                audio.load();
+                audio.play();
+            }
+        }
+        
+        document.getElementById('rootAudio').addEventListener('ended', function () {
+            try {
+                const iframe = document.getElementById('mainFrame');
+                const iw = iframe && iframe.contentWindow;
+                if (iw && typeof iw.nextSong === 'function') {
+                    iw.nextSong(); // nextSong() di data.js sudah update localStorage
+                } else {
+                    throw new Error("nextSong tidak tersedia");
+                }
+            } catch (e) {
+                // Fallback: hitung sendiri & simpan ke localStorage agar sinkron
+                const current = parseInt(localStorage.getItem('mc_track') || '0');
+                const next = (current + 1) % playlistFiles.length;
+                localStorage.setItem('mc_track', next);
+                localStorage.setItem('mc_playing', 'true');
+                const audio = document.getElementById('rootAudio');
+                audio.querySelector('source').src = playlistFiles[next];
+                audio.load();
+                audio.play();
+            }
+        });
+    </script>
+</body>
+
+</html>

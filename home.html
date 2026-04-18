@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>HOME - GANENDRA WEB</title>
+</head>
+
+<body>
+    <div class="mc-sky"></div>
+    <div class="container">
+        <nav class="navbar-container">
+            <ul class="ul-navbar">
+                <li class="li-navbar"><a href="home.html" class="a-navbar">HOME</a></li>
+                <li class="li-navbar"><a href="about.html" class="a-navbar">ABOUT ME</a></li>
+                <li class="li-navbar"><a href="contact.html" class="a-navbar">CONTACT</a></li>
+                <li class="li-navbar"><a href="achievements.html" class="a-navbar">ACHIEVEMENTS</a></li>
+            </ul>
+            <div id="mc-clock" class="mc-clock">00:00:00</div>
+        </nav>
+
+        <div class="content-container">
+            <div class="home-hero">
+                <div class="splash-container">
+                    <span id="splash-text">LEVEL 12 PROGRAMMER!</span>
+                </div>
+
+                <div class="a-content main-card">
+                    <div class="profile-icon">👾</div>
+                    <h1>Halo, Aku Ganendra</h1>
+                    <p class="subtitle">Anak ke-2 | Gamer | Math Lover | Junior Developer</p>
+
+                    <hr class="divider">
+
+                    <p class="description">
+                        Selamat datang di pusat kontrol website-ku. Di sini kamu bisa menjelajahi
+                        arsip pencapaianku, cara menghubungiku lewat jalur "Redstone",
+                        atau sekadar melihat-lihat karyaku.
+                    </p>
+
+                    <div class="a-content music-card">
+                        <div class="jukebox-inner">
+                            <div id="disc-icon" class="disc-emoji">💿</div>
+
+                            <div class="music-controls">
+                                <p class="now-playing-label">NOW PLAYING:</p>
+                                <h3 id="song-title">wave to earth - bad</h3>
+
+                                <div class="button-group">
+                                    <button class="btn-social" onclick="prevSong()">⏮</button>
+                                    <button id="play-btn" class="btn-social" onclick="toggleMusic()">▶ PLAY</button>
+                                    <button class="btn-social" onclick="nextSong()">⏭</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="home-actions">
+                        <button class="btn-social" onclick="window.location.href='about.html'">
+                            MULAI PETUALANGAN
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="achievement-box" class="achievement-popup">
+            <div class="ach-icon">🏆</div>
+            <div>
+                <span class="ach-title">ACHIEVEMENT UNLOCKED!</span>
+                <span id="ach-name" class="ach-desc"></span>
+            </div>
+        </div>
+
+        <footer class="hotbar-footer">
+            <div class="footer-text">
+                <p class="h1-footer"></p>
+            </div>
+
+            <div class="hotbar-container">
+                <a href="home.html" class="hotbar-slot active" title="Home">🧭</a>
+                <a href="about.html" class="hotbar-slot" title="About Me">📖</a>
+                <a href="achievements.html" class="hotbar-slot" title="Achievements">💎</a>
+                <a href="contact.html" class="hotbar-slot" title="Contact Me">🔴</a>
+
+                <div class="hotbar-slot empty"></div>
+                <div class="hotbar-slot empty"></div>
+                <div class="hotbar-slot empty"></div>
+
+                <a href="https://www.instagram.com/kenm_akozume13/" class="hotbar-slot" title="Instagram">🖼️</a>
+                <a href="https://open.spotify.com/user/315547zarm2n4rpiscoatuosbzra" class="hotbar-slot"
+                    title="Spotify">🎵</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- LOADING SCREEN -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <h1>Loading...</h1>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="loading-tips"></p>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+        const splashes = [
+            "LEVEL 12 PROGRAMMER!",
+            "MATH & SCIENCE LOVER!",
+            "BUILT WITH CODE!",
+            "MINECRAFT VIBES!",
+            "HELLO PASURUAN!",
+            "STREAMING PROGRESS..."
+        ];
+        const splashElem = document.getElementById('splash-text');
+        if (splashElem) {
+            splashElem.innerText = splashes[Math.floor(Math.random() * splashes.length)];
+        }
+    </script>
+</body>
+
+</html>
